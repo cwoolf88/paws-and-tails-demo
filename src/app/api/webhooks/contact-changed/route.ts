@@ -80,6 +80,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, user: r.user, event });
   }
 
+  if (event.event === "account.disconnected") {
+    // The demo reads connection state from Anemone on each page load, so there
+    // is nothing to store; acknowledge so Anemone records a delivery.
+    return NextResponse.json({ ok: true, event });
+  }
+
   return NextResponse.json(
     { ok: false, error: `Unsupported event: ${event.event}` },
     { status: 422 },
